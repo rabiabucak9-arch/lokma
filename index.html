@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12392b"><meta name="description" content="Yediklerini gram olarak ekle, öğünlerinin kalorisini hesapla."><title>Lokma · Kalori Günlüğü</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body>
+<header class="top"><div class="frame bar"><a class="brand" href="./"><span aria-hidden="true">✳</span> Lokma</a><button id="share" class="outline" type="button">▦ &nbsp; QR ile paylaş</button></div></header>
+<main class="frame">
+<section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="date"><span></span><time id="today"></time></p><h1 id="title">Kalori günlüğü<span>.</span></h1><p>Yediklerini gram olarak ekle, gün boyunca aldığın kaloriyi gör.</p></div><div class="total"><p>Günlük toplam</p><strong id="total" aria-live="polite">0</strong> <span>kcal</span><p id="count">0 yiyecek eklendi</p></div></section>
+<div id="meal-totals" class="meal-totals" aria-label="Öğün toplamları" aria-live="polite"></div>
+<div class="grid">
+<section class="card entry" aria-labelledby="entry-title"><h2 id="entry-title">Yiyecek ekle</h2>
+<form id="form">
+<fieldset><legend>Öğün</legend><div class="meals">
+<label><input type="radio" name="meal" value="breakfast" checked><span>☀ &nbsp; Kahvaltı</span></label>
+<label><input type="radio" name="meal" value="lunch"><span>◐ &nbsp; Öğle</span></label>
+<label><input type="radio" name="meal" value="dinner"><span>☾ &nbsp; Akşam</span></label>
+</div></fieldset>
+<label class="field">Yiyecek<select id="food" required><option value="">Yiyecek seç</option></select></label>
+<div id="custom" hidden><label class="field">Yiyecek adı<input id="custom-name" maxlength="80" placeholder="Örn. Mercimek çorbası"></label><label class="field">100 gram için kalori (kcal)<input id="custom-kcal" type="number" inputmode="decimal" min="0" max="1000" step="any" placeholder="Etiketteki değer"></label></div>
+<label class="field">Miktar<div class="amount"><input id="grams" type="number" min="0.1" max="100000" step="any" inputmode="decimal" required placeholder="Örn. 150"><span>gram</span></div></label>
+<div class="estimate"><span>Tahmini kalori</span><output id="estimate" for="food grams custom-kcal">—</output></div>
+<button class="primary" type="submit">＋ &nbsp; Öğüne ekle</button><p id="status" role="status"></p>
+</form></section>
+<section class="card diary" aria-labelledby="diary-title"><h2 id="diary-title">Öğünlerim</h2><div id="diary"></div></section>
+</div>
+<section class="card profile" aria-labelledby="send-title">
+<h2 id="send-title">Öğünlerini gönder</h2>
+<p>Adın, soyadın ve bugünkü öğün toplamların Lokma yöneticisiyle paylaşılır.</p>
+<p class="profile-note">Boy ve kilo bilgilerin cihazında kalır. Yönetici bunları göremez.</p>
+<label class="field">Ad soyad<input id="full-name" autocomplete="name" maxlength="80" required placeholder="Adın ve soyadın"></label>
+<button type="button" class="primary send-button" id="send" disabled>Gönder</button>
+<p id="send-status" role="status"></p>
+</section>
+<section class="card profile" aria-labelledby="profile-title">
+<h2 id="profile-title">Boy, kilo ve kalori hedefi</h2>
+<div class="profile-fields">
+<label class="field">Boy (cm)<input id="height" type="number" min="80" max="250" step="any" inputmode="decimal" placeholder="Örn. 170"></label>
+<label class="field">Kilo (kg)<input id="weight" type="number" min="20" max="450" step="any" inputmode="decimal" placeholder="Örn. 70"></label>
+<label class="field">Günlük hedef (kcal)<input id="goal" type="number" min="1" max="20000" step="any" inputmode="decimal" placeholder="İsteğe bağlı"></label>
+</div>
+<p id="bmi" aria-live="polite">Boy ve kilonu girerek vücut kitle indeksini (VKİ) gör.</p>
+<p id="goal-status" aria-live="polite">Hedef girersen aldığın kaloriyi hedefinle karşılaştırabilirsin.</p>
+<p class="profile-note">Kalori ihtiyacı yaşa, cinsiyete ve hareket düzeyine de bağlıdır. <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner">NIDDK kalori planlayıcısı</a></p>
+</section>
+<footer>Değerler yaklaşık olup tarife ve markaya göre değişebilir. <a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a></footer>
+</main>
+<dialog id="qr"><form method="dialog"><button class="close" aria-label="Kapat">×</button></form><h2>QR ile paylaş</h2><p>Kamerayla tarayarak Lokma’yı aç.</p><img id="qr-image" width="216" height="216" alt="Lokma uygulamasının QR kodu" hidden><p id="qr-status" role="status"></p><a id="qr-link" target="_blank" rel="noopener">QR kodunu aç</a></dialog>
+</body></html>
